@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Stylish text conversion lives in `src/lib/fancy-text.ts` as pure Unicode-mapping functions listed in `FONT_STYLES`; add new styles there (covered by `src/test/fancy-text.test.ts`) so the UI picks them up automatically.
