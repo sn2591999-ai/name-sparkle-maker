@@ -1,38 +1,58 @@
+import { Link } from "@tanstack/react-router";
 import { Menu, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "./Logo";
 
-const LINKS = [
-  { href: "#generator", label: "Generator" },
-  { href: "#styles", label: "Font Styles" },
-  { href: "#how", label: "How it works" },
-  { href: "#faq", label: "FAQ" },
+type NavLink = { label: string; to: "/" | "/about"; hash?: string };
+
+const LINKS: NavLink[] = [
+  { to: "/", hash: "generator", label: "Generator" },
+  { to: "/", hash: "styles", label: "Font Styles" },
+  { to: "/", hash: "how", label: "How it works" },
+  { to: "/", hash: "faq", label: "FAQ" },
+  { to: "/about", label: "About" },
 ];
 
-export function Navbar({ onStart }: { onStart: () => void }) {
+/**
+ * On the home page `onStart` focuses the name box; on other pages the
+ * "Style my name" button links back to the generator instead.
+ */
+export function Navbar({ onStart }: { onStart?: () => void }) {
+  const startButton = (className: string, size: "pill" | "xl") =>
+    onStart ? (
+      <Button variant="hero" size={size} className={className} onClick={onStart}>
+        <Sparkles /> Style my name
+      </Button>
+    ) : (
+      <Button asChild variant="hero" size={size} className={className}>
+        <Link to="/" hash="generator">
+          <Sparkles /> Style my name
+        </Link>
+      </Button>
+    );
+
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/75 backdrop-blur-xl">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Logo />
 
         <ul className="hidden items-center gap-1 md:flex">
           {LINKS.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
+            <li key={l.label}>
+              <Link
+                to={l.to}
+                {...(l.hash ? { hash: l.hash } : {})}
                 className="rounded-full px-4 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
               >
                 {l.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
 
         <div className="flex items-center gap-2">
-          <Button variant="hero" size="pill" className="hidden sm:inline-flex" onClick={onStart}>
-            <Sparkles /> Style my name
-          </Button>
+          {startButton("hidden sm:inline-flex", "pill")}
 
           <Sheet>
             <SheetTrigger asChild>
@@ -47,23 +67,20 @@ export function Navbar({ onStart }: { onStart: () => void }) {
               </div>
               <ul className="mt-8 flex flex-col gap-1">
                 {LINKS.map((l) => (
-                  <li key={l.href}>
+                  <li key={l.label}>
                     <SheetClose asChild>
-                      <a
-                        href={l.href}
+                      <Link
+                        to={l.to}
+                        {...(l.hash ? { hash: l.hash } : {})}
                         className="block rounded-xl px-4 py-3 font-semibold text-foreground transition-colors hover:bg-secondary hover:text-primary"
                       >
                         {l.label}
-                      </a>
+                      </Link>
                     </SheetClose>
                   </li>
                 ))}
               </ul>
-              <SheetClose asChild>
-                <Button variant="hero" size="xl" className="mt-6 w-full" onClick={onStart}>
-                  <Sparkles /> Style my name
-                </Button>
-              </SheetClose>
+              <SheetClose asChild>{startButton("mt-6 w-full", "xl")}</SheetClose>
             </SheetContent>
           </Sheet>
         </div>
