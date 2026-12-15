@@ -1,3 +1,4 @@
+import { NAME_PAGES } from "@/lib/name-registry";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useMemo, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, Copy, Keyboard, Sparkles, Wand2, X } from "lucide-react";
@@ -385,6 +386,36 @@ function Index() {
               ))}
             </ol>
           </div>
+        </section>
+
+        {/* Name ideas */}
+        <section
+          id="name-ideas"
+          aria-labelledby="ideas-title"
+          className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20"
+        >
+          <p className="text-center text-sm font-bold uppercase tracking-widest text-pink">
+            Name ideas
+          </p>
+          <h2
+            id="ideas-title"
+            className="mt-2 text-center font-display text-3xl font-extrabold tracking-tight sm:text-4xl"
+          >
+            Ready-made names for every app and game
+          </h2>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {NAME_PAGES.map((page) => (
+              <li key={page.slug}>
+                <Link
+                  to={`/${page.slug}` as "/"}
+                  className="flex h-full flex-col rounded-2xl border border-border bg-card p-4 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-card-hover"
+                >
+                  <span className="font-display font-bold text-foreground">{page.navLabel}</span>
+                  <span className="mt-1 text-sm text-muted-foreground">{page.summary}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* FAQ */}

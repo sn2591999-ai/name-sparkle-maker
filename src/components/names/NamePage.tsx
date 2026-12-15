@@ -12,7 +12,8 @@ import {
 import { PageShell } from "@/components/site/PageShell";
 import { NameGenerator } from "@/components/names/NameGenerator";
 import { copyText } from "@/lib/clipboard";
-import { IDEA_CATEGORIES, type NameIdea, type NamePageContent } from "@/lib/name-pages";
+import type { NameIdea, NamePageContent } from "@/lib/name-pages";
+import { relatedNamePages } from "@/lib/name-registry";
 
 const SYMBOL_FONT = {
   fontFamily: "system-ui, 'Segoe UI Symbol', 'Noto Sans Symbols', 'Noto Sans Math', sans-serif",
@@ -65,10 +66,11 @@ function IdeaCard({ idea, index }: { idea: NameIdea; index: number }) {
 }
 
 export function NamePage({ content }: { content: NamePageContent }) {
-  const other =
-    content.audience === "boys"
-      ? { to: "/stylish-names-for-girls" as const, label: "stylish names for girls" }
-      : { to: "/stylish-names-for-boys" as const, label: "stylish names for boys" };
+  const related = relatedNamePages(content.slug);
+  const groups = content.groups.map((g) => ({
+    label: g.label,
+    ideas: content.ideas.filter((idea) => idea.category === g.label),
+  }));
 
   return (
     <PageShell>
@@ -86,19 +88,16 @@ export function NamePage({ content }: { content: NamePageContent }) {
           id="ideas-title"
           className="mt-2 text-center font-display text-3xl font-extrabold tracking-tight sm:text-4xl"
         >
-          {content.ideas.length} stylish names for {content.audience}
+          {content.ideas.length} {content.ideasHeading}
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">
           Tap Copy on any name you like, or type your own name in the generator above.
         </p>
         <div className="mt-10 space-y-12">
-          {IDEA_CATEGORIES.map((category) => {
-            const ideas = content.ideas.filter((idea) => idea.category === category);
+          {groups.map(({ label, ideas }) => {
             return (
-              <div key={category}>
-                <h3 className="font-display text-2xl font-bold">
-                  {category} <span className="text-gradient">names</span>
-                </h3>
+              <div key={label}>
+                <h3 className="font-display text-2xl font-bold">{label}</h3>
                 <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {ideas.map((idea, index) => (
                     <IdeaCard key={idea.name} idea={idea} index={index} />
@@ -111,7 +110,7 @@ export function NamePage({ content }: { content: NamePageContent }) {
       </section>
 
       <article
-        aria-label={`Guide to stylish names for ${content.audience}`}
+        aria-label={`Guide: ${content.navLabel}`}
         className="border-t border-border/60 bg-card/40"
       >
         <div className="mx-auto max-w-3xl space-y-12 px-4 py-16 sm:px-6 sm:py-20">
@@ -164,23 +163,41 @@ export function NamePage({ content }: { content: NamePageContent }) {
         </Accordion>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 pb-16 sm:px-6 sm:pb-20">
-        <div className="flex flex-col items-center gap-4 rounded-3xl bg-brand px-6 py-10 text-center text-primary-foreground shadow-glow">
-          <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
-            Looking for more ideas?
+      <section
+        aria-labelledby="more-title"
+        className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20"
+      >
+        <div className="rounded-3xl bg-brand px-6 py-10 text-primary-foreground shadow-glow sm:px-10">
+          <h2
+            id="more-title"
+            className="text-center font-display text-2xl font-extrabold sm:text-3xl"
+          >
+            Looking for more name ideas?
           </h2>
-          <p className="max-w-md opacity-90">
-            Browse our {other.label}, or style any text on the homepage.
-          </p>
-          <div className="flex flex-wrap justify-center gap-3">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+            {related.map((page) => (
+              <li key={page.slug}>
+                <Link
+                  to={`/${page.slug}` as "/"}
+                  className="flex h-full flex-col rounded-2xl bg-card p-5 text-foreground shadow-card transition-transform hover:-translate-y-1"
+                >
+                  <span className="font-display text-lg font-bold text-primary">
+                    {page.navLabel}
+                  </span>
+                  <span className="mt-1.5 text-sm text-muted-foreground">{page.summary}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button
               asChild
               variant="soft"
               size="xl"
               className="bg-card text-primary hover:bg-card/90 hover:text-primary"
             >
-              <Link to={other.to}>
-                <Sparkles /> See {other.label} <ArrowRight />
+              <Link to={"/name-ideas" as "/"}>
+                <Sparkles /> All name ideas <ArrowRight />
               </Link>
             </Button>
             <Button

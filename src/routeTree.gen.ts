@@ -11,10 +11,28 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AestheticNamesRouteImport } from './routes/aesthetic-names'
+import { Route as AttitudeStylishNamesRouteImport } from './routes/attitude-stylish-names'
+import { Route as ClanNamesRouteImport } from './routes/clan-names'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CuteStylishNamesRouteImport } from './routes/cute-stylish-names'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as DiscordStylishNamesRouteImport } from './routes/discord-stylish-names'
+import { Route as FacebookStylishNamesRouteImport } from './routes/facebook-stylish-names'
+import { Route as FreeFireStylishNamesRouteImport } from './routes/free-fire-stylish-names'
+import { Route as InstagramStylishNamesRouteImport } from './routes/instagram-stylish-names'
+import { Route as NameIdeasRouteImport } from './routes/name-ideas'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PubgStylishNamesRouteImport } from './routes/pubg-stylish-names'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as StylishCoupleNamesRouteImport } from './routes/stylish-couple-names'
+import { Route as StylishGamingNamesRouteImport } from './routes/stylish-gaming-names'
 import { Route as StylishNamesForBoysRouteImport } from './routes/stylish-names-for-boys'
 import { Route as StylishNamesForGirlsRouteImport } from './routes/stylish-names-for-girls'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TiktokStylishNamesRouteImport } from './routes/tiktok-stylish-names'
+import { Route as WhatsappStylishNamesRouteImport } from './routes/whatsapp-stylish-names'
+import { Route as YoutubeChannelNamesRouteImport } from './routes/youtube-channel-names'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -26,14 +44,84 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AestheticNamesRoute = AestheticNamesRouteImport.update({
+  id: '/aesthetic-names',
+  path: '/aesthetic-names',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AttitudeStylishNamesRoute = AttitudeStylishNamesRouteImport.update({
+  id: '/attitude-stylish-names',
+  path: '/attitude-stylish-names',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClanNamesRoute = ClanNamesRouteImport.update({
+  id: '/clan-names',
+  path: '/clan-names',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CuteStylishNamesRoute = CuteStylishNamesRouteImport.update({
+  id: '/cute-stylish-names',
+  path: '/cute-stylish-names',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiscordStylishNamesRoute = DiscordStylishNamesRouteImport.update({
+  id: '/discord-stylish-names',
+  path: '/discord-stylish-names',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FacebookStylishNamesRoute = FacebookStylishNamesRouteImport.update({
+  id: '/facebook-stylish-names',
+  path: '/facebook-stylish-names',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreeFireStylishNamesRoute = FreeFireStylishNamesRouteImport.update({
+  id: '/free-fire-stylish-names',
+  path: '/free-fire-stylish-names',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstagramStylishNamesRoute = InstagramStylishNamesRouteImport.update({
+  id: '/instagram-stylish-names',
+  path: '/instagram-stylish-names',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NameIdeasRoute = NameIdeasRouteImport.update({
+  id: '/name-ideas',
+  path: '/name-ideas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PubgStylishNamesRoute = PubgStylishNamesRouteImport.update({
+  id: '/pubg-stylish-names',
+  path: '/pubg-stylish-names',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StylishCoupleNamesRoute = StylishCoupleNamesRouteImport.update({
+  id: '/stylish-couple-names',
+  path: '/stylish-couple-names',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StylishGamingNamesRoute = StylishGamingNamesRouteImport.update({
+  id: '/stylish-gaming-names',
+  path: '/stylish-gaming-names',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StylishNamesForBoysRoute = StylishNamesForBoysRouteImport.update({
@@ -46,66 +134,212 @@ const StylishNamesForGirlsRoute = StylishNamesForGirlsRouteImport.update({
   path: '/stylish-names-for-girls',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TiktokStylishNamesRoute = TiktokStylishNamesRouteImport.update({
+  id: '/tiktok-stylish-names',
+  path: '/tiktok-stylish-names',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhatsappStylishNamesRoute = WhatsappStylishNamesRouteImport.update({
+  id: '/whatsapp-stylish-names',
+  path: '/whatsapp-stylish-names',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YoutubeChannelNamesRoute = YoutubeChannelNamesRouteImport.update({
+  id: '/youtube-channel-names',
+  path: '/youtube-channel-names',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/aesthetic-names': typeof AestheticNamesRoute
+  '/attitude-stylish-names': typeof AttitudeStylishNamesRoute
+  '/clan-names': typeof ClanNamesRoute
+  '/contact': typeof ContactRoute
+  '/cute-stylish-names': typeof CuteStylishNamesRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/discord-stylish-names': typeof DiscordStylishNamesRoute
+  '/facebook-stylish-names': typeof FacebookStylishNamesRoute
+  '/free-fire-stylish-names': typeof FreeFireStylishNamesRoute
+  '/instagram-stylish-names': typeof InstagramStylishNamesRoute
+  '/name-ideas': typeof NameIdeasRoute
   '/privacy': typeof PrivacyRoute
+  '/pubg-stylish-names': typeof PubgStylishNamesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/stylish-couple-names': typeof StylishCoupleNamesRoute
+  '/stylish-gaming-names': typeof StylishGamingNamesRoute
   '/stylish-names-for-boys': typeof StylishNamesForBoysRoute
   '/stylish-names-for-girls': typeof StylishNamesForGirlsRoute
+  '/terms': typeof TermsRoute
+  '/tiktok-stylish-names': typeof TiktokStylishNamesRoute
+  '/whatsapp-stylish-names': typeof WhatsappStylishNamesRoute
+  '/youtube-channel-names': typeof YoutubeChannelNamesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/aesthetic-names': typeof AestheticNamesRoute
+  '/attitude-stylish-names': typeof AttitudeStylishNamesRoute
+  '/clan-names': typeof ClanNamesRoute
+  '/contact': typeof ContactRoute
+  '/cute-stylish-names': typeof CuteStylishNamesRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/discord-stylish-names': typeof DiscordStylishNamesRoute
+  '/facebook-stylish-names': typeof FacebookStylishNamesRoute
+  '/free-fire-stylish-names': typeof FreeFireStylishNamesRoute
+  '/instagram-stylish-names': typeof InstagramStylishNamesRoute
+  '/name-ideas': typeof NameIdeasRoute
   '/privacy': typeof PrivacyRoute
+  '/pubg-stylish-names': typeof PubgStylishNamesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/stylish-couple-names': typeof StylishCoupleNamesRoute
+  '/stylish-gaming-names': typeof StylishGamingNamesRoute
   '/stylish-names-for-boys': typeof StylishNamesForBoysRoute
   '/stylish-names-for-girls': typeof StylishNamesForGirlsRoute
+  '/terms': typeof TermsRoute
+  '/tiktok-stylish-names': typeof TiktokStylishNamesRoute
+  '/whatsapp-stylish-names': typeof WhatsappStylishNamesRoute
+  '/youtube-channel-names': typeof YoutubeChannelNamesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/aesthetic-names': typeof AestheticNamesRoute
+  '/attitude-stylish-names': typeof AttitudeStylishNamesRoute
+  '/clan-names': typeof ClanNamesRoute
+  '/contact': typeof ContactRoute
+  '/cute-stylish-names': typeof CuteStylishNamesRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/discord-stylish-names': typeof DiscordStylishNamesRoute
+  '/facebook-stylish-names': typeof FacebookStylishNamesRoute
+  '/free-fire-stylish-names': typeof FreeFireStylishNamesRoute
+  '/instagram-stylish-names': typeof InstagramStylishNamesRoute
+  '/name-ideas': typeof NameIdeasRoute
   '/privacy': typeof PrivacyRoute
+  '/pubg-stylish-names': typeof PubgStylishNamesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/stylish-couple-names': typeof StylishCoupleNamesRoute
+  '/stylish-gaming-names': typeof StylishGamingNamesRoute
   '/stylish-names-for-boys': typeof StylishNamesForBoysRoute
   '/stylish-names-for-girls': typeof StylishNamesForGirlsRoute
+  '/terms': typeof TermsRoute
+  '/tiktok-stylish-names': typeof TiktokStylishNamesRoute
+  '/whatsapp-stylish-names': typeof WhatsappStylishNamesRoute
+  '/youtube-channel-names': typeof YoutubeChannelNamesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/aesthetic-names'
+    | '/attitude-stylish-names'
+    | '/clan-names'
+    | '/contact'
+    | '/cute-stylish-names'
+    | '/disclaimer'
+    | '/discord-stylish-names'
+    | '/facebook-stylish-names'
+    | '/free-fire-stylish-names'
+    | '/instagram-stylish-names'
+    | '/name-ideas'
     | '/privacy'
+    | '/pubg-stylish-names'
     | '/sitemap.xml'
+    | '/stylish-couple-names'
+    | '/stylish-gaming-names'
     | '/stylish-names-for-boys'
     | '/stylish-names-for-girls'
+    | '/terms'
+    | '/tiktok-stylish-names'
+    | '/whatsapp-stylish-names'
+    | '/youtube-channel-names'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/aesthetic-names'
+    | '/attitude-stylish-names'
+    | '/clan-names'
+    | '/contact'
+    | '/cute-stylish-names'
+    | '/disclaimer'
+    | '/discord-stylish-names'
+    | '/facebook-stylish-names'
+    | '/free-fire-stylish-names'
+    | '/instagram-stylish-names'
+    | '/name-ideas'
     | '/privacy'
+    | '/pubg-stylish-names'
     | '/sitemap.xml'
+    | '/stylish-couple-names'
+    | '/stylish-gaming-names'
     | '/stylish-names-for-boys'
     | '/stylish-names-for-girls'
+    | '/terms'
+    | '/tiktok-stylish-names'
+    | '/whatsapp-stylish-names'
+    | '/youtube-channel-names'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/aesthetic-names'
+    | '/attitude-stylish-names'
+    | '/clan-names'
+    | '/contact'
+    | '/cute-stylish-names'
+    | '/disclaimer'
+    | '/discord-stylish-names'
+    | '/facebook-stylish-names'
+    | '/free-fire-stylish-names'
+    | '/instagram-stylish-names'
+    | '/name-ideas'
     | '/privacy'
+    | '/pubg-stylish-names'
     | '/sitemap.xml'
+    | '/stylish-couple-names'
+    | '/stylish-gaming-names'
     | '/stylish-names-for-boys'
     | '/stylish-names-for-girls'
+    | '/terms'
+    | '/tiktok-stylish-names'
+    | '/whatsapp-stylish-names'
+    | '/youtube-channel-names'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AestheticNamesRoute: typeof AestheticNamesRoute
+  AttitudeStylishNamesRoute: typeof AttitudeStylishNamesRoute
+  ClanNamesRoute: typeof ClanNamesRoute
+  ContactRoute: typeof ContactRoute
+  CuteStylishNamesRoute: typeof CuteStylishNamesRoute
+  DisclaimerRoute: typeof DisclaimerRoute
+  DiscordStylishNamesRoute: typeof DiscordStylishNamesRoute
+  FacebookStylishNamesRoute: typeof FacebookStylishNamesRoute
+  FreeFireStylishNamesRoute: typeof FreeFireStylishNamesRoute
+  InstagramStylishNamesRoute: typeof InstagramStylishNamesRoute
+  NameIdeasRoute: typeof NameIdeasRoute
   PrivacyRoute: typeof PrivacyRoute
+  PubgStylishNamesRoute: typeof PubgStylishNamesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  StylishCoupleNamesRoute: typeof StylishCoupleNamesRoute
+  StylishGamingNamesRoute: typeof StylishGamingNamesRoute
   StylishNamesForBoysRoute: typeof StylishNamesForBoysRoute
   StylishNamesForGirlsRoute: typeof StylishNamesForGirlsRoute
+  TermsRoute: typeof TermsRoute
+  TiktokStylishNamesRoute: typeof TiktokStylishNamesRoute
+  WhatsappStylishNamesRoute: typeof WhatsappStylishNamesRoute
+  YoutubeChannelNamesRoute: typeof YoutubeChannelNamesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -124,6 +358,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aesthetic-names': {
+      id: '/aesthetic-names'
+      path: '/aesthetic-names'
+      fullPath: '/aesthetic-names'
+      preLoaderRoute: typeof AestheticNamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/attitude-stylish-names': {
+      id: '/attitude-stylish-names'
+      path: '/attitude-stylish-names'
+      fullPath: '/attitude-stylish-names'
+      preLoaderRoute: typeof AttitudeStylishNamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clan-names': {
+      id: '/clan-names'
+      path: '/clan-names'
+      fullPath: '/clan-names'
+      preLoaderRoute: typeof ClanNamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cute-stylish-names': {
+      id: '/cute-stylish-names'
+      path: '/cute-stylish-names'
+      fullPath: '/cute-stylish-names'
+      preLoaderRoute: typeof CuteStylishNamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/discord-stylish-names': {
+      id: '/discord-stylish-names'
+      path: '/discord-stylish-names'
+      fullPath: '/discord-stylish-names'
+      preLoaderRoute: typeof DiscordStylishNamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/facebook-stylish-names': {
+      id: '/facebook-stylish-names'
+      path: '/facebook-stylish-names'
+      fullPath: '/facebook-stylish-names'
+      preLoaderRoute: typeof FacebookStylishNamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free-fire-stylish-names': {
+      id: '/free-fire-stylish-names'
+      path: '/free-fire-stylish-names'
+      fullPath: '/free-fire-stylish-names'
+      preLoaderRoute: typeof FreeFireStylishNamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/instagram-stylish-names': {
+      id: '/instagram-stylish-names'
+      path: '/instagram-stylish-names'
+      fullPath: '/instagram-stylish-names'
+      preLoaderRoute: typeof InstagramStylishNamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/name-ideas': {
+      id: '/name-ideas'
+      path: '/name-ideas'
+      fullPath: '/name-ideas'
+      preLoaderRoute: typeof NameIdeasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -131,11 +442,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pubg-stylish-names': {
+      id: '/pubg-stylish-names'
+      path: '/pubg-stylish-names'
+      fullPath: '/pubg-stylish-names'
+      preLoaderRoute: typeof PubgStylishNamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stylish-couple-names': {
+      id: '/stylish-couple-names'
+      path: '/stylish-couple-names'
+      fullPath: '/stylish-couple-names'
+      preLoaderRoute: typeof StylishCoupleNamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stylish-gaming-names': {
+      id: '/stylish-gaming-names'
+      path: '/stylish-gaming-names'
+      fullPath: '/stylish-gaming-names'
+      preLoaderRoute: typeof StylishGamingNamesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/stylish-names-for-boys': {
@@ -152,16 +484,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StylishNamesForGirlsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tiktok-stylish-names': {
+      id: '/tiktok-stylish-names'
+      path: '/tiktok-stylish-names'
+      fullPath: '/tiktok-stylish-names'
+      preLoaderRoute: typeof TiktokStylishNamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/whatsapp-stylish-names': {
+      id: '/whatsapp-stylish-names'
+      path: '/whatsapp-stylish-names'
+      fullPath: '/whatsapp-stylish-names'
+      preLoaderRoute: typeof WhatsappStylishNamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/youtube-channel-names': {
+      id: '/youtube-channel-names'
+      path: '/youtube-channel-names'
+      fullPath: '/youtube-channel-names'
+      preLoaderRoute: typeof YoutubeChannelNamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AestheticNamesRoute: AestheticNamesRoute,
+  AttitudeStylishNamesRoute: AttitudeStylishNamesRoute,
+  ClanNamesRoute: ClanNamesRoute,
+  ContactRoute: ContactRoute,
+  CuteStylishNamesRoute: CuteStylishNamesRoute,
+  DisclaimerRoute: DisclaimerRoute,
+  DiscordStylishNamesRoute: DiscordStylishNamesRoute,
+  FacebookStylishNamesRoute: FacebookStylishNamesRoute,
+  FreeFireStylishNamesRoute: FreeFireStylishNamesRoute,
+  InstagramStylishNamesRoute: InstagramStylishNamesRoute,
+  NameIdeasRoute: NameIdeasRoute,
   PrivacyRoute: PrivacyRoute,
+  PubgStylishNamesRoute: PubgStylishNamesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  StylishCoupleNamesRoute: StylishCoupleNamesRoute,
+  StylishGamingNamesRoute: StylishGamingNamesRoute,
   StylishNamesForBoysRoute: StylishNamesForBoysRoute,
   StylishNamesForGirlsRoute: StylishNamesForGirlsRoute,
+  TermsRoute: TermsRoute,
+  TiktokStylishNamesRoute: TiktokStylishNamesRoute,
+  WhatsappStylishNamesRoute: WhatsappStylishNamesRoute,
+  YoutubeChannelNamesRoute: YoutubeChannelNamesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

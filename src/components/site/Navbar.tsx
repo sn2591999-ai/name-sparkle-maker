@@ -6,7 +6,7 @@ import { Logo } from "./Logo";
 
 type NavLink = {
   label: string;
-  to: "/" | "/about" | "/stylish-names-for-boys" | "/stylish-names-for-girls";
+  to: "/" | "/about" | "/name-ideas";
   hash?: string;
 };
 
@@ -14,8 +14,7 @@ const LINKS: NavLink[] = [
   { to: "/", hash: "generator", label: "Generator" },
   { to: "/", hash: "styles", label: "Font Styles" },
   { to: "/", hash: "how", label: "How it works" },
-  { to: "/stylish-names-for-boys", label: "Boys Names" },
-  { to: "/stylish-names-for-girls", label: "Girls Names" },
+  { to: "/name-ideas", label: "Name Ideas" },
   { to: "/", hash: "faq", label: "FAQ" },
   { to: "/about", label: "About" },
 ];

@@ -31,3 +31,6 @@ export function pageHead({ path, title, description, ogType = "website" }: PageS
 export function jsonLd(data: Record<string, unknown>) {
   return { type: "application/ld+json", children: JSON.stringify(data) };
 }
+
+/** Public contact address shown on the Contact page and in legal pages. */
+export const CONTACT_EMAIL = "sn2591999@gmail.com";

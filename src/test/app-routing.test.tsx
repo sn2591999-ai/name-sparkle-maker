@@ -9,15 +9,23 @@ import { routeTree } from "@/routeTree.gen";
 import { Route as IndexRoute } from "@/routes/index";
 import { Route as AboutRoute } from "@/routes/about";
 import { Route as PrivacyRoute } from "@/routes/privacy";
-import { Route as BoysRoute } from "@/routes/stylish-names-for-boys";
-import { Route as GirlsRoute } from "@/routes/stylish-names-for-girls";
+import { NAME_PAGES } from "@/lib/name-registry";
+
+const EXTRA_PATHS = [
+  "/contact",
+  "/terms",
+  "/disclaimer",
+  "/name-ideas",
+  ...NAME_PAGES.map((p) => `/${p.slug}`),
+];
+const ALL_PATHS = ["/", "/about", "/privacy", ...EXTRA_PATHS];
 
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
 describe("App routing", () => {
   const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
-  it.each(["/", "/about", "/privacy", "/stylish-names-for-boys", "/stylish-names-for-girls"])("matches a page for %s instead of not found", (path) => {
+  it.each(ALL_PATHS)("matches a page for %s instead of not found", (path) => {
     expect(router.matchRoutes(path).at(-1)?.routeId).not.toBe(rootRouteId);
   });
 });
@@ -27,12 +35,16 @@ type HeadResult = {
   links?: Array<{ rel: string; href: string }>;
 };
 
-const pages = [
+type AnyHeadRoute = { options: { head?: unknown } };
+const router0 = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+const routeFor = (path: string) =>
+  router0.routesByPath[path as keyof typeof router0.routesByPath] as unknown as AnyHeadRoute;
+
+const pages: { path: string; route: AnyHeadRoute }[] = [
   { path: "/", route: IndexRoute },
   { path: "/about", route: AboutRoute },
   { path: "/privacy", route: PrivacyRoute },
-  { path: "/stylish-names-for-boys", route: BoysRoute },
-  { path: "/stylish-names-for-girls", route: GirlsRoute },
+  ...EXTRA_PATHS.map((path) => ({ path, route: routeFor(path) })),
 ];
 
 function headOf(route: { options: { head?: unknown } }): HeadResult {
@@ -53,7 +65,9 @@ describe("SEO metadata", () => {
 
   it.each(pages)("$path has a canonical link pointing at itself", ({ path, route }) => {
     const canonical = headOf(route).links?.filter((l) => l.rel === "canonical");
-    expect(canonical).toEqual([{ rel: "canonical", href: `https://name-sparkle-maker.vercel.app${path}` }]);
+    expect(canonical).toEqual([
+      { rel: "canonical", href: `https://name-sparkle-maker.vercel.app${path}` },
+    ]);
   });
 
   it.each(pages)("$path uses the final domain in og:url", ({ path, route }) => {
@@ -66,22 +80,30 @@ describe("Sitemap", () => {
   it("includes exactly all public pages at the final domain without fallback dates", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     const paths = sitemapStaticPaths(router);
-    expect(paths).toEqual(["/", "/about", "/privacy", "/stylish-names-for-boys", "/stylish-names-for-girls"]);
-    const xml = sitemapXML(SITE_URL, paths.map((path) => ({ path })));
+    expect(paths).toEqual([...ALL_PATHS].sort());
+    const xml = sitemapXML(
+      SITE_URL,
+      paths.map((path) => ({ path })),
+    );
     const document = new DOMParser().parseFromString(xml, "application/xml");
     expect(document.querySelector("parsererror")).toBeNull();
-    expect(Array.from(document.getElementsByTagName("loc"), (loc) => loc.textContent)).toEqual([
-      "https://name-sparkle-maker.vercel.app/",
-      "https://name-sparkle-maker.vercel.app/about",
-      "https://name-sparkle-maker.vercel.app/privacy",
-      "https://name-sparkle-maker.vercel.app/stylish-names-for-boys",
-      "https://name-sparkle-maker.vercel.app/stylish-names-for-girls",
-    ]);
+    expect(Array.from(document.getElementsByTagName("loc"), (loc) => loc.textContent)).toEqual(
+      [...ALL_PATHS].sort().map((p) => `https://name-sparkle-maker.vercel.app${p}`),
+    );
     expect(document.getElementsByTagName("lastmod")).toHaveLength(0);
   });
 
   it("links robots.txt to the final-domain sitemap", () => {
     const robots = readFileSync("public/robots.txt", "utf8");
     expect(robots).toContain("Sitemap: https://name-sparkle-maker.vercel.app/sitemap.xml");
+  });
+});
+
+describe("Name idea pages", () => {
+  it.each(NAME_PAGES)("$slug has at least 40 ideas, a guide and FAQs", (page) => {
+    expect(page.ideas.length).toBeGreaterThanOrEqual(40);
+    expect(page.guide.length).toBeGreaterThanOrEqual(3);
+    expect(page.faqs.length).toBeGreaterThanOrEqual(4);
+    expect(new Set(page.ideas.map((i) => i.name)).size).toBe(page.ideas.length);
   });
 });
