@@ -31,6 +31,6 @@ use the editor.
 
 ## Project rules
 - Stylish text conversion lives in `src/lib/fancy-text.ts` as pure Unicode-mapping functions listed in `FONT_STYLES`; add new styles there (covered by `src/test/fancy-text.test.ts`) so the UI picks them up automatically.
-- Page SEO tags come from `pageHead()` in `src/lib/seo.ts` (title, description, relative canonical/og:url, social tags); every content route calls it in its own `head()` so titles stay unique (checked in `src/test/app-routing.test.tsx`).
+- Page SEO tags come from `pageHead()` in `src/lib/seo.ts` (title, description, absolute canonical/og:url, social tags); every content route calls it in its own `head()` so titles stay unique (checked in `src/test/app-routing.test.tsx`).
 - Content pages other than home wrap in `PageShell` (shared nav, `<main id="main">`, footer) so the skip link and internal links work everywhere.
-- No sitemap yet: it needs the public site address, which isn't known; add it via the router-derived sitemap recipe once the site is published.
+- Sitemap URLs derive from the router using `src/lib/sitemap.ts` (inventory version 1) and required `staticData.sitemap` decisions on every route; serve XML at `src/routes/sitemap[.]xml.ts` so public pages stay synchronized automatically without build-time dates.

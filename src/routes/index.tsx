@@ -23,6 +23,7 @@ import {
 import { SITE_NAME, jsonLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => {
     const head = pageHead({
       path: "/",

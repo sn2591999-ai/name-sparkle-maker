@@ -3,6 +3,7 @@ import { PageShell } from "@/components/site/PageShell";
 import { jsonLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacy")({
+  staticData: { sitemap: true },
   head: () => ({
     ...pageHead({
       path: "/privacy",

@@ -1,7 +1,8 @@
 export const SITE_NAME = "StylishNameMaker";
+export const SITE_URL = "https://name-sparkle-maker.vercel.app";
 
 interface PageSeo {
-  /** Route path, e.g. "/about". Used for canonical and og:url (relative until a domain is set). */
+  /** Route path, e.g. "/about". Used for absolute canonical and og:url. */
   path: string;
   title: string;
   description: string;
@@ -10,6 +11,7 @@ interface PageSeo {
 
 /** Per-page title, description, canonical and social tags for a route's head(). */
 export function pageHead({ path, title, description, ogType = "website" }: PageSeo) {
+  const url = new URL(path, SITE_URL).href;
   return {
     meta: [
       { title },
@@ -17,12 +19,12 @@ export function pageHead({ path, title, description, ogType = "website" }: PageS
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: ogType },
-      { property: "og:url", content: path },
+      { property: "og:url", content: url },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
     ],
-    links: [{ rel: "canonical", href: path }],
+    links: [{ rel: "canonical", href: url }],
   };
 }
 

@@ -6,6 +6,7 @@ import { FONT_STYLES, boldScript, doubleStruck, fraktur } from "@/lib/fancy-text
 import { SITE_NAME, jsonLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
+  staticData: { sitemap: true },
   head: () => ({
     ...pageHead({
       path: "/about",

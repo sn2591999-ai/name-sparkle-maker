@@ -1,6 +1,9 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { sitemapStaticPaths, sitemapXML } from "@/lib/sitemap";
+import { SITE_URL } from "@/lib/seo";
 
 import { routeTree } from "@/routeTree.gen";
 import { Route as IndexRoute } from "@/routes/index";
@@ -46,6 +49,33 @@ describe("SEO metadata", () => {
 
   it.each(pages)("$path has a canonical link pointing at itself", ({ path, route }) => {
     const canonical = headOf(route).links?.filter((l) => l.rel === "canonical");
-    expect(canonical).toEqual([{ rel: "canonical", href: path }]);
+    expect(canonical).toEqual([{ rel: "canonical", href: `https://name-sparkle-maker.vercel.app${path}` }]);
+  });
+
+  it.each(pages)("$path uses the final domain in og:url", ({ path, route }) => {
+    const url = headOf(route).meta?.find((m) => m["property"] === "og:url")?.["content"];
+    expect(url).toBe(`https://name-sparkle-maker.vercel.app${path}`);
+  });
+});
+
+describe("Sitemap", () => {
+  it("includes exactly all public pages at the final domain without fallback dates", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const paths = sitemapStaticPaths(router);
+    expect(paths).toEqual(["/", "/about", "/privacy"]);
+    const xml = sitemapXML(SITE_URL, paths.map((path) => ({ path })));
+    const document = new DOMParser().parseFromString(xml, "application/xml");
+    expect(document.querySelector("parsererror")).toBeNull();
+    expect(Array.from(document.getElementsByTagName("loc"), (loc) => loc.textContent)).toEqual([
+      "https://name-sparkle-maker.vercel.app/",
+      "https://name-sparkle-maker.vercel.app/about",
+      "https://name-sparkle-maker.vercel.app/privacy",
+    ]);
+    expect(document.getElementsByTagName("lastmod")).toHaveLength(0);
+  });
+
+  it("links robots.txt to the final-domain sitemap", () => {
+    const robots = readFileSync("public/robots.txt", "utf8");
+    expect(robots).toContain("Sitemap: https://name-sparkle-maker.vercel.app/sitemap.xml");
   });
 });
