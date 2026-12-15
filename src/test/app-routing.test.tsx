@@ -9,13 +9,15 @@ import { routeTree } from "@/routeTree.gen";
 import { Route as IndexRoute } from "@/routes/index";
 import { Route as AboutRoute } from "@/routes/about";
 import { Route as PrivacyRoute } from "@/routes/privacy";
+import { Route as BoysRoute } from "@/routes/stylish-names-for-boys";
+import { Route as GirlsRoute } from "@/routes/stylish-names-for-girls";
 
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
 describe("App routing", () => {
   const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
-  it.each(["/", "/about", "/privacy"])("matches a page for %s instead of not found", (path) => {
+  it.each(["/", "/about", "/privacy", "/stylish-names-for-boys", "/stylish-names-for-girls"])("matches a page for %s instead of not found", (path) => {
     expect(router.matchRoutes(path).at(-1)?.routeId).not.toBe(rootRouteId);
   });
 });
@@ -29,6 +31,8 @@ const pages = [
   { path: "/", route: IndexRoute },
   { path: "/about", route: AboutRoute },
   { path: "/privacy", route: PrivacyRoute },
+  { path: "/stylish-names-for-boys", route: BoysRoute },
+  { path: "/stylish-names-for-girls", route: GirlsRoute },
 ];
 
 function headOf(route: { options: { head?: unknown } }): HeadResult {
@@ -62,7 +66,7 @@ describe("Sitemap", () => {
   it("includes exactly all public pages at the final domain without fallback dates", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     const paths = sitemapStaticPaths(router);
-    expect(paths).toEqual(["/", "/about", "/privacy"]);
+    expect(paths).toEqual(["/", "/about", "/privacy", "/stylish-names-for-boys", "/stylish-names-for-girls"]);
     const xml = sitemapXML(SITE_URL, paths.map((path) => ({ path })));
     const document = new DOMParser().parseFromString(xml, "application/xml");
     expect(document.querySelector("parsererror")).toBeNull();
@@ -70,6 +74,8 @@ describe("Sitemap", () => {
       "https://name-sparkle-maker.vercel.app/",
       "https://name-sparkle-maker.vercel.app/about",
       "https://name-sparkle-maker.vercel.app/privacy",
+      "https://name-sparkle-maker.vercel.app/stylish-names-for-boys",
+      "https://name-sparkle-maker.vercel.app/stylish-names-for-girls",
     ]);
     expect(document.getElementsByTagName("lastmod")).toHaveLength(0);
   });

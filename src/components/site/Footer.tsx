@@ -11,7 +11,7 @@ const TOOL_LINKS = [
 export function Footer() {
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo />
           <p className="mt-3 max-w-xs text-sm text-muted-foreground">
@@ -36,16 +36,46 @@ export function Footer() {
           </ul>
         </nav>
 
+        <nav aria-label="Name ideas">
+          <h2 className="text-sm font-bold uppercase tracking-widest text-foreground">
+            Name ideas
+          </h2>
+          <ul className="mt-3 space-y-2">
+            <li>
+              <Link
+                to="/stylish-names-for-boys"
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+              >
+                Stylish names for boys
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/stylish-names-for-girls"
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+              >
+                Stylish names for girls
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
         <nav aria-label="Company">
           <h2 className="text-sm font-bold uppercase tracking-widest text-foreground">Company</h2>
           <ul className="mt-3 space-y-2">
             <li>
-              <Link to="/about" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
+              <Link
+                to="/about"
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+              >
                 About StylishNameMaker
               </Link>
             </li>
             <li>
-              <Link to="/privacy" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
+              <Link
+                to="/privacy"
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+              >
                 Privacy policy
               </Link>
             </li>

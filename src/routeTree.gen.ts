@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as StylishNamesForBoysRouteImport } from './routes/stylish-names-for-boys'
+import { Route as StylishNamesForGirlsRouteImport } from './routes/stylish-names-for-girls'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +36,32 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StylishNamesForBoysRoute = StylishNamesForBoysRouteImport.update({
+  id: '/stylish-names-for-boys',
+  path: '/stylish-names-for-boys',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StylishNamesForGirlsRoute = StylishNamesForGirlsRouteImport.update({
+  id: '/stylish-names-for-girls',
+  path: '/stylish-names-for-girls',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/stylish-names-for-boys': typeof StylishNamesForBoysRoute
+  '/stylish-names-for-girls': typeof StylishNamesForGirlsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/stylish-names-for-boys': typeof StylishNamesForBoysRoute
+  '/stylish-names-for-girls': typeof StylishNamesForGirlsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +69,34 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/stylish-names-for-boys': typeof StylishNamesForBoysRoute
+  '/stylish-names-for-girls': typeof StylishNamesForGirlsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/privacy' | '/sitemap.xml'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/privacy'
+    | '/sitemap.xml'
+    | '/stylish-names-for-boys'
+    | '/stylish-names-for-girls'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/privacy' | '/sitemap.xml'
-  id: '__root__' | '/' | '/about' | '/privacy' | '/sitemap.xml'
+  to:
+    | '/'
+    | '/about'
+    | '/privacy'
+    | '/sitemap.xml'
+    | '/stylish-names-for-boys'
+    | '/stylish-names-for-girls'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/privacy'
+    | '/sitemap.xml'
+    | '/stylish-names-for-boys'
+    | '/stylish-names-for-girls'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +104,8 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   PrivacyRoute: typeof PrivacyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  StylishNamesForBoysRoute: typeof StylishNamesForBoysRoute
+  StylishNamesForGirlsRoute: typeof StylishNamesForGirlsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +138,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stylish-names-for-boys': {
+      id: '/stylish-names-for-boys'
+      path: '/stylish-names-for-boys'
+      fullPath: '/stylish-names-for-boys'
+      preLoaderRoute: typeof StylishNamesForBoysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stylish-names-for-girls': {
+      id: '/stylish-names-for-girls'
+      path: '/stylish-names-for-girls'
+      fullPath: '/stylish-names-for-girls'
+      preLoaderRoute: typeof StylishNamesForGirlsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +160,8 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   PrivacyRoute: PrivacyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  StylishNamesForBoysRoute: StylishNamesForBoysRoute,
+  StylishNamesForGirlsRoute: StylishNamesForGirlsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
