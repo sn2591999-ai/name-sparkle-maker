@@ -31,7 +31,7 @@ export function Footer() {
         </div>
 
         <nav aria-label="Generator">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-foreground">Tool</h2>
+          <p className="text-sm font-bold uppercase tracking-widest text-foreground">Tool</p>
           <ul className="mt-3 space-y-2">
             {TOOL_LINKS.map((l) => (
               <li key={l.hash}>
@@ -44,9 +44,7 @@ export function Footer() {
         </nav>
 
         <nav aria-label="Name ideas">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-foreground">
-            Name ideas
-          </h2>
+          <p className="text-sm font-bold uppercase tracking-widest text-foreground">Name ideas</p>
           <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
             {NAME_PAGES.map((p) => (
               <li key={p.slug}>
@@ -64,7 +62,7 @@ export function Footer() {
         </nav>
 
         <nav aria-label="Company">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-foreground">Company</h2>
+          <p className="text-sm font-bold uppercase tracking-widest text-foreground">Company</p>
           <ul className="mt-3 space-y-2">
             {COMPANY_LINKS.map((l) => (
               <li key={l.to}>

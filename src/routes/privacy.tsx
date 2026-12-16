@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
-import { CONTACT_EMAIL, jsonLd, pageHead } from "@/lib/seo";
+import { CONTACT_EMAIL, breadcrumbLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacy")({
   staticData: { sitemap: true },
@@ -12,14 +12,10 @@ export const Route = createFileRoute("/privacy")({
         "Read how StylishNameMaker handles your information. Names you type are converted in your browser, no sign-up is required, and we explain our use of advertising cookies.",
     }),
     scripts: [
-      jsonLd({
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "/" },
-          { "@type": "ListItem", position: 2, name: "Privacy Policy", item: "/privacy" },
-        ],
-      }),
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: "Privacy Policy", path: "/privacy" },
+      ]),
     ],
   }),
   component: PrivacyPage,
@@ -39,7 +35,7 @@ const SECTIONS = [
   {
     id: "third-parties",
     title: "Fonts and hosting",
-    body: "The site's lettering is loaded from Google Fonts, and the site itself is served by a hosting provider. Like most websites, these services may receive basic technical details such as your IP address and browser type when the page loads.",
+    body: "The site's lettering is served from our own site, not from a font service, and the site itself is served by a hosting provider. Like most websites, the hosting provider may receive basic technical details such as your IP address and browser type when the page loads.",
   },
   {
     id: "advertising",
@@ -89,7 +85,7 @@ function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="mt-3 text-sm text-muted-foreground">
-          Last updated: <time dateTime="2026-12-15">December 15, 2026</time>
+          Last updated: <time dateTime="2026-12-16">December 16, 2026</time>
         </p>
         <p className="mt-6 text-muted-foreground">
           StylishNameMaker is a free tool for turning names into stylish text. This page explains

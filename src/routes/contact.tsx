@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SimplePage } from "@/components/site/SimplePage";
-import { CONTACT_EMAIL, SITE_NAME, SITE_URL, jsonLd, pageHead } from "@/lib/seo";
+import { CONTACT_EMAIL, SITE_NAME, SITE_URL, breadcrumbLd, jsonLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
@@ -20,6 +20,10 @@ export const Route = createFileRoute("/contact")({
         name: `Contact ${SITE_NAME}`,
         url: `${SITE_URL}/contact`,
       }),
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: "Contact us", path: "/contact" },
+      ]),
     ],
   }),
   component: ContactPage,

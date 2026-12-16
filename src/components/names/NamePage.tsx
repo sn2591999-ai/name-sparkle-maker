@@ -19,7 +19,7 @@ const SYMBOL_FONT = {
   fontFamily: "system-ui, 'Segoe UI Symbol', 'Noto Sans Symbols', 'Noto Sans Math', sans-serif",
 };
 
-function IdeaCard({ idea, index }: { idea: NameIdea; index: number }) {
+export function IdeaCard({ idea, index }: { idea: NameIdea; index: number }) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
