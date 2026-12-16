@@ -44,6 +44,27 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// Pages are the same for every visitor, so let the hosting CDN keep a rendered copy for an hour
+// (and serve it while refreshing for a day) instead of rendering every request. Browsers still
+// revalidate each time (max-age=0), so a new deploy shows up right away for them.
+const HTML_CACHE_CONTROL = "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400";
+
+function withPageCaching(request: Request, response: Response): Response {
+  const contentType = response.headers.get("content-type") ?? "";
+  if (request.method !== "GET" || response.status !== 200 || !contentType.includes("text/html")) {
+    return response;
+  }
+  const existing = response.headers.get("cache-control") ?? "";
+  if (/no-store|private|s-maxage/.test(existing)) return response;
+  const headers = new Headers(response.headers);
+  headers.set("cache-control", HTML_CACHE_CONTROL);
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 // Hosting compresses every response at the edge. Never compress a body (gzip, brotli,
 // CompressionStream) or set content-encoding here or in a server route: the body gets encoded
 // twice and renders garbled.
@@ -52,7 +73,7 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return withPageCaching(request, await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
