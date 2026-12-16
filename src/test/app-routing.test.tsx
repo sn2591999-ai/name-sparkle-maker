@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { sitemapStaticPaths, sitemapXML } from "@/lib/sitemap";
 import { SITE_URL } from "@/lib/seo";
+import { pageLastUpdated } from "@/lib/page-dates";
 
 import { routeTree } from "@/routeTree.gen";
 import { Route as IndexRoute } from "@/routes/index";
@@ -77,20 +78,32 @@ describe("SEO metadata", () => {
 });
 
 describe("Sitemap", () => {
-  it("includes exactly all public pages at the final domain without fallback dates", () => {
+  it("includes exactly all public pages at the final domain with hand-set dates", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     const paths = sitemapStaticPaths(router);
     expect(paths).toEqual([...ALL_PATHS].sort());
     const xml = sitemapXML(
       SITE_URL,
-      paths.map((path) => ({ path })),
+      paths.map((path) => ({ path, lastmod: pageLastUpdated(path) })),
     );
     const document = new DOMParser().parseFromString(xml, "application/xml");
     expect(document.querySelector("parsererror")).toBeNull();
     expect(Array.from(document.getElementsByTagName("loc"), (loc) => loc.textContent)).toEqual(
       [...ALL_PATHS].sort().map((p) => `https://name-sparkle-maker.vercel.app${p}`),
     );
-    expect(document.getElementsByTagName("lastmod")).toHaveLength(0);
+    const lastmods = Array.from(document.getElementsByTagName("lastmod"), (l) => l.textContent);
+    expect(lastmods).toHaveLength(paths.length);
+    expect(lastmods.every((d) => /^\d{4}-\d{2}-\d{2}$/.test(d ?? ""))).toBe(true);
+  });
+
+  it("gives every page an absolute og:image and twitter:image", () => {
+    for (const { route } of pages) {
+      const meta = headOf(route).meta ?? [];
+      const og = meta.find((m) => m["property"] === "og:image")?.["content"];
+      const tw = meta.find((m) => m["name"] === "twitter:image")?.["content"];
+      expect(og).toMatch(/^https:\/\/name-sparkle-maker\.vercel\.app\/og\/.+\.jpg$/);
+      expect(tw).toBe(og);
+    }
   });
 
   it("links robots.txt to the final-domain sitemap", () => {
