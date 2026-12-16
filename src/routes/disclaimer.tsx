@@ -1,16 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SimplePage } from "@/components/site/SimplePage";
-import { CONTACT_EMAIL, pageHead } from "@/lib/seo";
+import { CONTACT_EMAIL, breadcrumbLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/disclaimer")({
   staticData: { sitemap: true },
-  head: () =>
-    pageHead({
+  head: () => ({
+    ...pageHead({
       path: "/disclaimer",
       title: "Disclaimer – StylishNameMaker",
       description:
         "Important information about StylishNameMaker's stylish text, name ideas, third-party brand names, advertising and external links.",
     }),
+    scripts: [
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: "Disclaimer", path: "/disclaimer" },
+      ]),
+    ],
+  }),
   component: DisclaimerPage,
 });
 

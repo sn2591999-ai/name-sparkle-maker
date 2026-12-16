@@ -1,16 +1,23 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { SimplePage } from "@/components/site/SimplePage";
-import { CONTACT_EMAIL, pageHead } from "@/lib/seo";
+import { CONTACT_EMAIL, breadcrumbLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/terms")({
   staticData: { sitemap: true },
-  head: () =>
-    pageHead({
+  head: () => ({
+    ...pageHead({
       path: "/terms",
       title: "Terms of Use – StylishNameMaker",
       description:
         "The terms for using StylishNameMaker's free stylish text generator and name ideas, including acceptable use, content and limits of liability.",
     }),
+    scripts: [
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: "Terms of use", path: "/terms" },
+      ]),
+    ],
+  }),
   component: TermsPage,
 });
 

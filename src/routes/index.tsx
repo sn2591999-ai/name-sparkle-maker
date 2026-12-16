@@ -21,7 +21,7 @@ import {
   doubleStruck,
   type StyleCategory,
 } from "@/lib/fancy-text";
-import { SITE_NAME, jsonLd, pageHead } from "@/lib/seo";
+import { SITE_NAME, faqLd, jsonLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -48,6 +48,7 @@ export const Route = createFileRoute("/")({
           isAccessibleForFree: true,
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         }),
+        faqLd(FAQS),
       ],
     };
   },

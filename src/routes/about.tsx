@@ -3,7 +3,7 @@ import { ArrowRight, Gamepad2, MessageCircle, Smartphone, Sparkles } from "lucid
 import { Button } from "@/components/ui/button";
 import { PageShell } from "@/components/site/PageShell";
 import { FONT_STYLES, boldScript, doubleStruck, fraktur } from "@/lib/fancy-text";
-import { SITE_NAME, jsonLd, pageHead } from "@/lib/seo";
+import { SITE_NAME, breadcrumbLd, jsonLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
@@ -21,14 +21,10 @@ export const Route = createFileRoute("/about")({
         name: `About ${SITE_NAME}`,
         inLanguage: "en-US",
       }),
-      jsonLd({
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "/" },
-          { "@type": "ListItem", position: 2, name: "About", item: "/about" },
-        ],
-      }),
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: "About", path: "/about" },
+      ]),
     ],
   }),
   component: AboutPage,
@@ -84,7 +80,10 @@ function AboutPage() {
 
         <div className="mx-auto max-w-3xl space-y-14 px-4 py-14 sm:px-6 sm:py-16">
           <section aria-labelledby="what-title">
-            <h2 id="what-title" className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h2
+              id="what-title"
+              className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl"
+            >
               What StylishNameMaker does
             </h2>
             <p className="mt-4 text-muted-foreground">
@@ -96,15 +95,17 @@ function AboutPage() {
           </section>
 
           <section aria-labelledby="unicode-title">
-            <h2 id="unicode-title" className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h2
+              id="unicode-title"
+              className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl"
+            >
               How fancy text works without installing fonts
             </h2>
             <p className="mt-4 text-muted-foreground">
-              The styles aren't regular fonts. They are special characters from the Unicode
-              standard — the same system that powers emoji. Unicode includes complete alphabets in
-              bold, script, double-struck and other forms, originally made for math and symbols.
-              Because they're real characters, they keep their look when you paste them into another
-              app.
+              The styles aren't regular fonts. They are special characters from the Unicode standard
+              — the same system that powers emoji. Unicode includes complete alphabets in bold,
+              script, double-struck and other forms, originally made for math and symbols. Because
+              they're real characters, they keep their look when you paste them into another app.
             </p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-3" aria-label="Style examples">
               {[boldScript("Taylor"), fraktur("Jordan"), doubleStruck("Riley")].map((t) => (
@@ -119,12 +120,18 @@ function AboutPage() {
           </section>
 
           <section aria-labelledby="uses-title">
-            <h2 id="uses-title" className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h2
+              id="uses-title"
+              className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl"
+            >
               Where people use stylish names
             </h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-3">
               {USES.map((u) => (
-                <li key={u.title} className="rounded-2xl border border-border bg-card p-5 shadow-card">
+                <li
+                  key={u.title}
+                  className="rounded-2xl border border-border bg-card p-5 shadow-card"
+                >
                   <span
                     aria-hidden="true"
                     className="grid size-10 place-items-center rounded-xl bg-brand text-primary-foreground shadow-glow"
@@ -139,7 +146,10 @@ function AboutPage() {
           </section>
 
           <section aria-labelledby="tips-title">
-            <h2 id="tips-title" className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h2
+              id="tips-title"
+              className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl"
+            >
               Tips for the best results
             </h2>
             <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-foreground marker:text-primary">
@@ -156,8 +166,12 @@ function AboutPage() {
           </section>
 
           <section className="flex flex-col items-center gap-4 rounded-3xl bg-brand px-6 py-10 text-center text-primary-foreground shadow-glow">
-            <h2 className="font-display text-2xl font-extrabold sm:text-3xl">Try it with your name</h2>
-            <p className="max-w-md opacity-90">It's free, with no sign-up and nothing to download.</p>
+            <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
+              Try it with your name
+            </h2>
+            <p className="max-w-md opacity-90">
+              It's free, with no sign-up and nothing to download.
+            </p>
             <Button
               asChild
               variant="soft"
